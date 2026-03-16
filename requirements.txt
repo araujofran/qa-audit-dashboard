@@ -1,0 +1,15 @@
+# Front-end e Engine de Dados
+streamlit>=1.32.0
+pandas>=2.2.0
+plotly>=5.18.0
+xlsxwriter>=3.1.9
+
+# Segurança e Criptografia
+Werkzeug>=3.0.1
+
+# ORM e Conexão de Banco de Dados
+SQLAlchemy>=2.0.25
+pyodbc>=5.1.0
+
+# Framework de Testes
+pytest>=8.0.0

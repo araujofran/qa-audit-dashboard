@@ -1,0 +1,69 @@
+#Banco de dados criado: começando do zero e validar a criação do banco de dados.
+
+python db.py
+Usuário 'admin' criado com sucesso com a senha 'banco123'.
+
+---
+
+Passo 2: A Bateria de Testes Automatizados (Pytest): provar para a Área de Riscos que a criptografia está funcionando antes mesmo de subir o servidor web.
+
+pytest test_seguranca.py -v
+
+========================================= test session starts ==========================================
+platform win32 -- Python 3.14.0, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\fferr\Desktop\ALURA\cursoLovable\codigos\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\fferr\Desktop\ALURA\cursoLovable\codigos
+collected 3 items
+
+test_seguranca.py::test_senha_nunca_texto_plano PASSED                                            [ 33%]
+test_seguranca.py::test_verificacao_senha_correta PASSED                                          [ 66%]
+test_seguranca.py::test_verificacao_senha_incorreta PASSED                                        [100%]
+
+========================================== 3 passed in 0.87s =========================================== 
+
+----
+
+Passo 3: O Teste de Integração (Frontend Gateway): levantar a interface e testar o bloqueio de rotas na prática.
+
+streamlit run app.py
+
+http://localhost:8501/
+
+🔐 Portal de Auditoria QA - Acesso Restrito
+Atenção: Este ambiente bancário é monitorado. Todas as tentativas de acesso são auditadas.
+
+Abriu uma tela de login
+
+-----
+
+Passo 4: Teste de Intrusão Manual e Logs (RBAC):simulei ser o invasor e depois o administrador para ver o ciclo completo.
+
+---------------
+
+O Ataque: Na tela de login, digitei no Usuário: hacker e Senha: senha_errada. Cliquei em Entrar.
+
+O que colhi: Uma mensagem de erro vermelha deve aparecer (Credenciais inválidas. A Área de Riscos foi notificada...).
+
+
+'Credenciais inválidas. A Área de Riscos foi notificada desta tentativa.'
+
+--------------------------
+
+
+
+O Acesso Legítimo: Agora digitei Usuário: admin e Senha: banco123. Cliquei em Entrar.
+
+Resultado: A página recarregarou, e o Dashboard completo (Visões 1 a 5)foi liberado. A barra lateral mostrou "👤 Logado como: admin".
+
+-------
+
+A Auditoria: Na barra lateral, desça até "🛡️ Administração" e marque a caixa "Exibir Logs de Segurança".
+
+O que colher: A tabela na tela principal deve mostrar duas linhas: a sua tentativa de SUCESSO e a tentativa como USUARIO_INEXISTENTE ou FALHA_SENHA do passo
+ anterior, com o horário exato e o seu IP.
+
+
+
+---------
+
+

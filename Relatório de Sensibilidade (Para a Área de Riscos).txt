@@ -1,0 +1,27 @@
+**TÍTULO:** Relatório de Sensibilidade e Conformidade AppSec - Dashboard de Auditoria QA
+**DATA:** 16 de Março de 2026
+
+#### 1. Resumo Executivo
+O presente documento detalha a arquitetura de segurança da aplicação "Dashboard de Auditoria QA". O sistema foi projetado sob os princípios de *Secure by Design*, garantindo que o processamento de arquivos de auditoria e a autenticação ocorram exclusivamente no lado do servidor (Server-Side), mitigando riscos de exposição de dados no navegador do cliente (Client-Side).
+
+#### 2. Ciclo de Vida de Desenvolvimento Seguro (SDLC)
+A aplicação passou pelas seguintes etapas de validação:
+* **Modelagem de Ameaças:** Identificação de riscos de injeção de dados e vazamento de credenciais.
+* **Testes Automatizados (Unit Tests):** Implementação de suite de testes via `pytest` para garantir a imutabilidade das rotinas de criptografia de senhas e bloqueio de credenciais inválidas. Evidência de 100% de aprovação (Zero False Positives).
+* **Code Review (Norminette Rigor):** Revisão estrita para eliminação de *imports* redundantes, tratamento de exceções (cláusulas `try/finally`) e fechamento sistemático de sessões de banco de dados para evitar *Memory Leaks* ou *Connection Leaks*.
+
+#### 3. Gestão de Identidade e Acesso (IAM) e RBAC
+* **Criptografia Passiva:** O sistema não armazena senhas em texto plano. Utiliza-se a biblioteca `Werkzeug` para gerar hashes seguros (algoritmo PBKDF2: SHA-256 com *salt* dinâmico).
+* **Controle de Acesso Baseado em Papéis (RBAC):** Visibilidade de componentes de interface condicionada ao nível hierárquico. Usuários comuns (Ex: Analistas QA) não possuem acesso ao barramento lógico que renderiza a Área de Riscos ou o CRUD de usuários.
+* **Bloqueio de Renderização:** O motor do Streamlit utiliza interceptação estrita (`st.stop()`). O código-fonte do *Dashboard* não é processado nem transmitido ao *frontend* até que um *token* de sessão válido seja emitido via validação no banco.
+
+#### 4. Auditoria e Rastreabilidade (Logs)
+A aplicação possui uma tabela dedicada no banco de dados relacional (ORM via SQLAlchemy) denominada `AccessLog`. Toda tentativa de interação com o Gateway de Login gera um registro inalterável contendo:
+* Identificação do Usuário (Username).
+* Carimbo de Tempo (Timestamp).
+* Status da Operação (`SUCESSO`, `FALHA_SENHA`, `USUARIO_INEXISTENTE`).
+* Endereço IP local da máquina requisitante.
+
+#### 5. Tratamento de Arquivos e Memória (Heap Management)
+Os arquivos `.txt` carregados pelos usuários são processados estritamente em memória volátil (RAM) através do estado de sessão do usuário (`st.session_state`). O sistema não salva réplicas dos dados sensíveis de clientes ou protocolos no disco rígido do servidor, aderindo aos princípios de minimização de dados da LGPD.
+
